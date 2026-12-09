@@ -121,26 +121,71 @@ def srcset_fix(value: str) -> str:
     return ", ".join(out)
 
 
-def convert_form(soup: BeautifulSoup, wrapper) -> None:
+FORM_SUBJECTS = {
+    "contact": "Let's Connect - Contact",
+    "custom-web-app-development": "Let's Connect - Custom Web App Development",
+    "online-marketing": "Where Do I Start? - Online Marketing",
+    "wordpress-support": "Where Do I Start? - WordPress Support",
+    "wordpress-support/plan-comparison": "WordPress Support Plan Comparison",
+    "website-builds-for-designers": "Learn More - Website Builds for Designers",
+}
+
+
+def convert_form(soup: BeautifulSoup, wrapper, slug: str) -> None:
     form = wrapper.find("form")
     if form is None:
         return
-    form["action"] = "/send-contact.php"
+    if slug not in FORM_SUBJECTS:
+        raise ValueError(f"No form subject configured for {slug!r}")
+    form["action"] = "/api/public/forms/contact"
     form["method"] = "post"
-    form["data-contact-form"] = ""
     form.attrs.pop("data-placeholder-form", None)
+    form.attrs.pop("data-contact-form", None)
     for attr in ("target", "novalidate", "data-formid", "enctype"):
         form.attrs.pop(attr, None)
     for el in form.select("input[type=hidden]"):
         n = el.get("name", "")
         if n.startswith(("gform_", "is_submit", "state_", "version_hash")):
             el.decompose()
-    for el in form.select(".gform_validation_container, .gform_ajax_spinner"):
+    for el in form.select(".gform_validation_container, .gform_ajax_spinner, .akismet-fields-container"):
         el.decompose()
-    form["enctype"] = "multipart/form-data"
     form.append(soup.new_tag("input", attrs={
-        "type": "hidden", "name": "form_id", "value": form.get("id", "")
+        "type": "hidden", "name": "subject", "value": FORM_SUBJECTS[slug]
     }))
+    form.append(soup.new_tag("input", attrs={
+        "type": "hidden", "name": "_redirect", "value": "/thanks"
+    }))
+    extra = soup.new_tag("div", attrs={"class": "form-field-extra", "aria-hidden": "true"})
+    label = soup.new_tag("label")
+    label.append("Company name ")
+    label.append(soup.new_tag("input", attrs={
+        "type": "text", "name": "company_name", "value": "", "tabindex": "-1", "autocomplete": "off"
+    }))
+    extra.append(label)
+    form.append(extra)
+    names = {"input_1": "name", "input_2": "email", "input_3": "message"}
+    if form.get("id") == "gform_2":
+        names.update({"input_4": "plan", "input_5": "service"})
+    elif form.get("id") == "gform_1":
+        names["input_8"] = "phone"
+    else:
+        names["input_6"] = "phone"
+    for el in form.select("[name]"):
+        if el["name"] in names:
+            el["name"] = names[el["name"]]
+    if slug == "wordpress-support/plan-comparison":
+        form.select_one('[name="service"]')["value"] = "WordPress Support"
+    upload = form.select_one(".gfield--type-fileupload")
+    if upload:
+        replacement = BeautifulSoup(
+            '<div class="gfield"><label class="gfield_label gform-field-label" for="file_url">'
+            'File sharing URL (optional)</label><div class="ginput_container">'
+            '<input class="medium" id="file_url" name="file_url" type="url" aria-describedby="file_url_note"/>'
+            '<p id="file_url_note">Share a file using Google Drive, Dropbox, OneDrive, or WeTransfer. '
+            'If you cannot use a file sharing service, please email the file to us.</p></div></div>',
+            "html.parser",
+        )
+        upload.replace_with(replacement.div)
     for el in form.select("[aria-required=true]"):
         el["required"] = ""
     for el in form.select(".gfield_contains_required input[type=radio]"):
@@ -151,13 +196,9 @@ def convert_form(soup: BeautifulSoup, wrapper) -> None:
         el.attrs.pop("onchange", None)
     for el in form.select(".form-placeholder-note, .form-status"):
         el.decompose()
-    note = soup.new_tag("p", attrs={
-        "class": "form-status", "hidden": "", "role": "status", "aria-live": "polite"
-    })
-    form.append(note)
 
 
-def clean_fragment(soup: BeautifulSoup, root) -> None:
+def clean_fragment(soup: BeautifulSoup, root, slug: str = "") -> None:
     for t in root.select("script, noscript, style, link"):
         t.decompose()
     for t in root.select("iframe[src='about:blank']:not([data-lazy-src])"):
@@ -200,7 +241,7 @@ def clean_fragment(soup: BeautifulSoup, root) -> None:
             el["style"] = process_css(style, ORIGIN + "/")
 
     for w in root.select(".gform_wrapper"):
-        convert_form(soup, w)
+        convert_form(soup, w, slug)
 
 
 def extract_slideshows(layout_js: str) -> dict:
@@ -318,7 +359,7 @@ def main() -> None:
                 if js:
                     slides = extract_slideshows(js.text)
             build_slideshows(soup, content, slides)
-            clean_fragment(soup, content)
+            clean_fragment(soup, content, slug)
             out = SRC / "content" / f"{slug.replace('/', '__') or 'home'}.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(content.decode_contents().strip() + "\n")
