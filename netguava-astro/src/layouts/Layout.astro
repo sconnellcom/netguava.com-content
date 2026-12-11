@@ -30,6 +30,14 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Netguava, Inc.',
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/wp-content/themes/netguava/images/Netguava_Logo_2015.svg', Astro.site).href,
+  sameAs: ['https://www.facebook.com/netguava', 'https://www.linkedin.com/company/netguava'],
+};
 
 function versionStylesheet(href: string) {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
@@ -53,6 +61,11 @@ const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(v
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Astro.url.pathname === '/' && <>
+      <link rel="preload" as="image" href="/wp-content/uploads/2021/03/intro-background-mobile.jpg" media="(max-width: 768px)" fetchpriority="high" />
+      <link rel="preload" as="image" href="/wp-content/uploads/2020/11/intro-background.jpg" media="(min-width: 769px)" fetchpriority="high" />
+      <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    </>}
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {robots && <meta name="robots" content={robots} />}

@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { build } from 'astro';
+
+const root = new URL('../', import.meta.url);
+const readSource = path => readFileSync(new URL(path, root), 'utf8');
+
+test('built pages expose working destinations, headings, metadata and assets', async t => {
+  const outDir = mkdtempSync(join(tmpdir(), 'netguava-audit-'));
+  t.after(() => rmSync(outDir, { recursive: true, force: true }));
+  await build({ root: fileURLToPath(root), outDir, logLevel: 'error' });
+  const read = path => readFileSync(join(outDir, path), 'utf8');
+  for (const path of ['contact', 'portfolio', 'privacy-policy', 'website-builds-for-designers', 'wordpress-support', 'wordpress-support/plan-comparison', 'schedule-meeting']) {
+    assert.equal((read(`${path}/index.html`).match(/<h1(?:\s|>)/gi) || []).length, 1, path);
+  }
+  const home = read('index.html');
+  assert.match(home, /<h1[^>]*>[^<]*Websites and Web Apps/);
+  const organization = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(organization['@type'], 'Organization');
+  assert.equal(organization.url, 'https://netguava.com/');
+  assert.ok(statSync(join(outDir, new URL(organization.logo).pathname)).size);
+  assert.deepEqual(organization.sameAs, ['https://www.facebook.com/netguava', 'https://www.linkedin.com/company/netguava']);
+  for (const image of ['/wp-content/uploads/2021/03/intro-background-mobile.jpg', '/wp-content/uploads/2020/11/intro-background.jpg']) {
+    assert.ok(home.includes(`rel="preload" as="image" href="${image}"`));
+    assert.ok(statSync(join(outDir, image)).size);
+  }
+  for (const path of ['custom-web-app-development', 'website-builds-for-designers']) {
+    assert.equal((read(`${path}/index.html`).match(/href="\/schedule-meeting\/"/g) || []).length, 2, path);
+  }
+  const booking = read('schedule-meeting/index.html');
+  assert.match(booking, /<iframe[^>]+title="Schedule a meeting with Netguava"[^>]+calendar\.google\.com\/calendar\/appointments\/schedules\//);
+  assert.ok(booking.includes('https://calendar.app.google/XRncTKPqaDdpjFrP7'));
+  assert.match(read('psd-to-wordpress/index.html'), /http-equiv="refresh" content="0;url=\/website-builds-for-designers\/"/);
+  const support = read('wordpress-support/index.html');
+  assert.equal((support.match(/href="\/wordpress-support\/plan-comparison\/"/g) || []).length, 2);
+  const portfolio = read('portfolio/index.html');
+  assert.doesNotMatch(portfolio, /href="[^"]*(?:solutions\/real-estate-websites|rynocompany\.com)/);
+  for (const path of ['wordpress-support', 'wordpress-support/plan-comparison', 'online-marketing']) {
+    const html = read(`${path}/index.html`);
+    const controls = [...html.matchAll(/<div class="[^"]*support-plan-open[^"]*">[\s\S]*?<a class="fl-button"([^>]*)>/g)];
+    assert.ok(controls.length, path);
+    for (const [, attributes] of controls) assert.match(attributes, /href="#support-plan-form"/, path);
+    assert.ok(html.includes('id="support-plan-form"'), path);
+  }
+  const designers = read('website-builds-for-designers/index.html');
+  for (const [, href] of designers.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
+    assert.ok(statSync(join(outDir, new URL(href, 'https://netguava.com').pathname)).size, href);
+  }
+});
+
+test('plan link still opens the form and selects the requested plan', () => {
+  const selected = [];
+  const classes = new Set();
+  const control = {
+    addEventListener(event, handler) { this[event] = handler; },
+    closest() { return { classList: { contains(name) { return name === 'select-professional'; } } }; },
+  };
+  const form = {
+    classList: {
+      add(name) { classes.add(name); },
+      remove(name) { classes.delete(name); },
+    },
+    querySelector(selector) {
+      if (selector === "input[value='Professional']") return { click() { selected.push('Professional'); } };
+      return null;
+    },
+  };
+  const document = {
+    documentElement: { style: {} },
+    querySelector(selector) { return selector === '.support-plans-form' ? form : null; },
+    querySelectorAll(selector) { return selector === '.support-plan-open a.fl-button' ? [control] : []; },
+    addEventListener() {},
+  };
+  runInNewContext(readSource('public/js/site.js'), { document });
+  let prevented = false;
+  control.click({ preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  assert.ok(classes.has('lightbox'));
+  assert.equal(document.documentElement.style.overflowY, 'hidden');
+  assert.deepEqual(selected, ['Professional']);
+});

@@ -235,10 +235,7 @@
       "/wp-content/cache/min/1/wp-content/themes/netguava/style.css",
       "/wp-content/cache/min/1/wp-content/themes/netguava/css/nav-icons.css",
       "/wp-content/cache/min/1/wp-content/themes/netguava/css/nav.css",
-      "/wp-content/plugins/bb-plugin/css/build/wp-editor.bundle.min.css",
-      "/wp-content/cache/min/1/wp-content/plugins/gravityforms/assets/css/dist/basic.min.css",
-      "/wp-content/plugins/gravityforms/assets/css/dist/theme-components.min.css",
-      "/wp-content/plugins/gravityforms/assets/css/dist/theme.min.css"
+      "/wp-content/plugins/bb-plugin/css/build/wp-editor.bundle.min.css"
     ],
     "inlineStyles": [],
     "articleClass": "post-234 page type-page status-publish hentry",

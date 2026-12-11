@@ -16,6 +16,7 @@ Static Astro rebuild of [netguava.com](https://netguava.com), imported from the 
 
 - `src/pages/[...slug].astro` – renders every imported page from `src/data/pages.json` (title, meta, styles) and `src/content/*.html` (page body).
 - `src/pages/campaign-url-builder.astro` – hand-ported UTM builder tool (vanilla JS).
+- `src/pages/schedule-meeting.astro` – Google Calendar appointment booking page.
 - `src/pages/sitemap.xml.ts` – generates the sitemap from indexable imported pages and the campaign URL builder.
 - `src/layouts/Layout.astro` – document shell; `src/components/Header.html` / `Footer.html` hold the site chrome.
 - `public/wp-content/**` – CSS, fonts and images mirrored from the live site at their original paths.
@@ -59,6 +60,13 @@ Configure the host to redirect alternate hostnames (including `www`) to
 `https://netguava.com` and preserve paths and query strings. The current live
 `www` host serves pages without redirecting. After deploying, check
 `/robots.txt` and `/sitemap.xml`, and submit the sitemap in Search Console.
+
+Configure the host to issue a permanent HTTP 301 from `/psd-to-wordpress/`
+(and the version without the trailing slash) to `/website-builds-for-designers/`,
+preserving query strings. Astro also emits a noindex HTML redirect as a fallback
+for static hosts, but it does not produce an HTTP 301. Verify the response after
+deployment. Check that the calendar embed loads and accepts bookings on the
+live domain; the direct booking link remains available if embedding is blocked.
 
 Route `/api/public/forms/contact` on that host to the Netguava forms service;
 Astro's dev and preview servers do not provide this endpoint. Ensure the host
