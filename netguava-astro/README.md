@@ -10,6 +10,7 @@ Static Astro rebuild of [netguava.com](https://netguava.com), imported from the 
 | `npm run dev`     | Dev server at `localhost:4321`      |
 | `npm run build`   | Build static site to `./dist/`      |
 | `npm run preview` | Preview the production build        |
+| `npm run publish` | Build and publish changed files via SFTP |
 
 ## Structure
 
@@ -49,9 +50,52 @@ Astro's dev and preview servers do not provide this endpoint. Ensure the host
 serves the generated `/thanks` page and remove any previously deployed
 `send-contact.php`. Test a real submission and verify receipt after deployment.
 
+#### Incremental SFTP publishing
+
+From `netguava-astro`, install dependencies with `npm ci`, then run:
+
+```powershell
+npm run publish -- --key "C:\path\to\private-key" --dry-run
+npm run publish -- --key "C:\path\to\private-key"
+```
+
+Both commands rebuild `dist`. The default destination is
+`netguava@blue.netguava.com:22`, server directory `/Home/netguava/wwwroot`.
+The SFTP login is chrooted to `/Home/netguava` (`--login-dir`), so the script
+translates this to `/wwwroot` inside the SFTP session.
+Use `--host`, `--user`, `--port`, `--remote-path`, or `--login-dir` to override it.
+Omit `--key` to use an SSH agent; encrypted keys can use an agent or the
+`SFTP_KEY_PASSPHRASE` environment variable. Never commit private keys or passphrases.
+
+The publisher uses SFTP and verifies the server key against your OpenSSH
+`~/.ssh/known_hosts` file (override with `--known-hosts`). For a new server,
+connect first with OpenSSH `sftp -i "C:\path\to\private-key" netguava@blue.netguava.com`
+and verify the fingerprint through a trusted source before accepting it.
+The SFTP server must support OpenSSH's atomic `posix-rename` extension.
+
+- Downloads only one compressed checksum manifest, not remote website files.
+- Uploads only files whose SHA-256 content differs from the last successful
+  publish. Unchanged runs upload nothing, including no new manifest.
+- Deletes locally removed files only when tracked by a previous publish.
+  Untracked server files and empty directories are left alone.
+- The first publish uploads the whole build; existing untracked files are not
+  deleted. Files at matching build paths are overwritten.
+- Stores `.netguava-deploy.json.gz` in the document root and replaces it
+  atomically after successful uploads and deletions. Keep this file on the server;
+  deny HTTP access to it and its `.tmp` companion if your host exposes dotfiles.
+- A dry run connects and reads the manifest but never changes remote files.
+
+Failed publishes exit nonzero; rerun to retry against the previous manifest.
+Website updates are per-file, not an atomic whole-site release. File/directory
+conflicts stop publishing rather than recursively deleting server directories.
+Keep the destination dedicated to this site and run only one publisher at a time.
+Incremental comparison assumes deployed files are not modified outside this
+script; it does not download or hash remote files to detect server-side edits.
+
 ### Tests
 
-`npm test` checks all six forms, their submission fields, homepage link
-destinations, navigation dropdown behavior, and stylesheet URLs in a built
-page. Navigation toggles are buttons, not links; anchors are reserved for
+`npm test` also checks incremental publishing, dry runs, safe deletion, and retry
+behavior without contacting the server. It checks all six forms, their submission
+fields, homepage link destinations, navigation dropdown behavior, and stylesheet
+URLs in a built page. Navigation toggles are buttons, not links; anchors are reserved for
 destinations. Tests do not send submissions to the forms service.
