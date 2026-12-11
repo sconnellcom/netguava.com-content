@@ -16,6 +16,7 @@ Static Astro rebuild of [netguava.com](https://netguava.com), imported from the 
 
 - `src/pages/[...slug].astro` – renders every imported page from `src/data/pages.json` (title, meta, styles) and `src/content/*.html` (page body).
 - `src/pages/campaign-url-builder.astro` – hand-ported UTM builder tool (vanilla JS).
+- `src/pages/sitemap.xml.ts` – generates the sitemap from indexable imported pages and the campaign URL builder.
 - `src/layouts/Layout.astro` – document shell; `src/components/Header.html` / `Footer.html` hold the site chrome.
 - `public/wp-content/**` – CSS, fonts and images mirrored from the live site at their original paths.
 - `public/js/site.js`, `public/css/site.css` – replacements for the WordPress plugin behaviour (nav, accordion, portfolio filter/modals, slideshows, plan toggles).
@@ -44,6 +45,20 @@ Run `npm run build` and deploy the **contents** of `dist/` to a static host.
 URLs for local stylesheets in `public/` get an automatic `ver` query parameter
 based on each file's contents. No version bump is needed after CSS edits.
 If a CDN caches these stylesheets, include the query string in its cache key.
+
+The canonical site URL is configured in `astro.config.mjs`; keep the sitemap
+URL in `public/robots.txt` in sync if it changes. When adding a standalone
+indexable page, include it in `src/pages/sitemap.xml.ts` and give it unique
+title and description metadata. The thank-you and 404 pages are intentionally
+excluded from the sitemap and marked `noindex`.
+
+The default social share image is `public/images/social-share.jpg`. The layout
+uses it for Open Graph and Twitter cards unless a page supplies `ogImage`.
+
+Configure the host to redirect alternate hostnames (including `www`) to
+`https://netguava.com` and preserve paths and query strings. The current live
+`www` host serves pages without redirecting. After deploying, check
+`/robots.txt` and `/sitemap.xml`, and submit the sitemap in Search Console.
 
 Route `/api/public/forms/contact` on that host to the Netguava forms service;
 Astro's dev and preview servers do not provide this endpoint. Ensure the host

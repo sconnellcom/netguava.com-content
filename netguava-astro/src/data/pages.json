@@ -1,10 +1,9 @@
 [
   {
     "slug": "",
-    "title": "Web Development And Digital Marketing - Netguava Web Design",
-    "description": "Online marketing, web development, digital app development and more! Netguava provides comprehensive, industry-leading online development, for any niche.",
+    "title": "Web Development & Digital Marketing | Netguava",
+    "description": "Netguava builds websites and custom web applications and provides WordPress hosting, support, and online marketing for businesses.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/09/sales2.jpg",
     "bodyClass": "home wp-singular page-template-default page page-id-20 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/css/yui3.css",
@@ -25,9 +24,8 @@
   {
     "slug": "campaign-url-builder",
     "title": "Campaign URL Builder - Netguava, Inc.",
-    "description": "",
+    "description": "Create a campaign URL with UTM parameters to track traffic from your marketing campaigns with Netguava's free URL builder.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2021/03/2019-06-13-18.58.41.033-Pano.jpg",
     "bodyClass": "wp-singular page-template page-template-tpl-campaign-url-builder page-template-tpl-campaign-url-builder-php page page-id-532 wp-theme-netguava fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/themes/netguava/css/bootstrap-optimized.css",
@@ -46,9 +44,8 @@
   {
     "slug": "privacy-policy",
     "title": "Privacy Policy - Netguava, Inc.",
-    "description": "",
+    "description": "Learn how Netguava collects, uses, and protects information shared through its website.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2021/03/2019-06-13-18.58.41.033-Pano.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-1032 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/uploads/bb-plugin/cache/1032-layout.css",
@@ -67,9 +64,8 @@
   {
     "slug": "about",
     "title": "About - Netguava, Inc.",
-    "description": "",
+    "description": "Learn about Netguava's mission, values, and approach to helping businesses succeed online.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/09/people-11-128.png",
     "bodyClass": "wp-singular page-template-default page page-id-9 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/uploads/bb-plugin/cache/9-layout.css",
@@ -88,9 +84,8 @@
   {
     "slug": "portfolio",
     "title": "Portfolio - Netguava, Inc.",
-    "description": "",
+    "description": "Explore Netguava's website design and development portfolio, featuring client projects and reviews.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/10/victor-300x211.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-11 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/uploads/bb-plugin/cache/11-layout.css",
@@ -109,9 +104,8 @@
   {
     "slug": "wordpress-support/plan-comparison",
     "title": "WordPress Support Plan Comparison - Netguava, Inc.",
-    "description": "",
+    "description": "Compare Netguava WordPress support plans, including hosting, backups, updates, and help with your website.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/05/bicycle.png",
     "bodyClass": "wp-singular page-template-default page page-id-346 page-child parent-pageid-312 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/css/all.min.css",
@@ -135,9 +129,8 @@
   {
     "slug": "wordpress-support",
     "title": "WordPress Website Support For Business - Netguava, Inc.",
-    "description": "Get the help you need with your businesses WordPress website or store front.",
+    "description": "Get managed WordPress hosting and support for your business website or online store, including backups, updates, and technical help.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/07/wordpress-support-technician.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-312 page-parent wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/css/all.min.css",
@@ -163,7 +156,6 @@
     "title": "Web Design And Development - Netguava Website Services",
     "description": "YOUR needs, YOUR budget, YOUR web design. Our development packages are built to deliver your dream website, at your pace, budget and preference.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2021/01/design-development-683x1024.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-84 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/uploads/bb-plugin/cache/84-layout.css",
@@ -182,9 +174,8 @@
   {
     "slug": "online-marketing",
     "title": "Online Marketing - Netguava, Inc.",
-    "description": "",
+    "description": "Grow your online presence with Netguava's marketing services, including analytics, advertising, and search engine optimization.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2021/03/2019-06-13-18.58.41.033-Pano.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-92 page-parent wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/css/all.min.css",
@@ -208,9 +199,8 @@
   {
     "slug": "contact",
     "title": "Contact - Netguava, Inc.",
-    "description": "",
+    "description": "Contact Netguava to discuss your website, custom web application, WordPress support, or online marketing needs.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2021/03/2019-06-13-18.58.41.033-Pano.jpg",
     "bodyClass": "wp-singular page-template-default page page-id-536 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/uploads/bb-plugin/cache/536-layout.css",
@@ -235,7 +225,6 @@
     "title": "Website Builds for Designers & Agencies - Netguava, Inc.",
     "description": "Send your designs and we'll handle the entire technical build, so you can launch client sites easily and stress-free.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/uploads/2020/05/upload-PSD-design-file.svg",
     "bodyClass": "wp-singular page-template-default page page-id-234 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/css/jquery.bxslider.css",
@@ -259,9 +248,8 @@
   {
     "slug": "custom-web-app-development",
     "title": "Custom Web App Development - Netguava, Inc.",
-    "description": "",
+    "description": "Netguava builds custom web applications tailored to your business workflows, integrations, and customer experience.",
     "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    "ogImage": "https://netguava.com/wp-content/plugins/bb-plugin/img/pixel.png",
     "bodyClass": "wp-singular page-template-default page page-id-9014 wp-theme-netguava fl-builder fl-builder-2-11-0-4 fl-themer-1-6",
     "styles": [
       "/wp-content/cache/min/1/wp-content/plugins/bb-plugin/fonts/fontawesome/7.2.0/css/all.min.css",

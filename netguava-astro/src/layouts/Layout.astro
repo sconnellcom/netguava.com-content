@@ -21,7 +21,7 @@ const {
   title,
   description = '',
   robots = '',
-  ogImage = '',
+  ogImage = new URL('/images/social-share.jpg', Astro.site).href,
   bodyClass = '',
   styles = [],
   inlineStyles = [],
@@ -63,6 +63,8 @@ const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(v
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Netguava, Inc." />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />

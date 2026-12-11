@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from 'astro';
+import { assertSeo } from './seo-assertions.mjs';
 
 test('built stylesheet URLs match the deployed files without changing cascade order', async (t) => {
   const root = new URL('../', import.meta.url);
@@ -16,6 +17,7 @@ test('built stylesheet URLs match the deployed files without changing cascade or
   const pages = JSON.parse(readFileSync(new URL('src/data/pages.json', root), 'utf8'));
   const home = pages.find(page => page.slug === '');
   const html = readFileSync(join(outDir, 'index.html'), 'utf8');
+  assert.ok(html.includes('<meta property="og:image" content="https://netguava.com/images/social-share.jpg">'));
   const urls = Array.from(html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
     ([, href]) => new URL(href, 'https://netguava.com'));
 
@@ -25,4 +27,5 @@ test('built stylesheet URLs match the deployed files without changing cascade or
     const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
     assert.equal(url.searchParams.get('ver'), hash, url.pathname);
   }
+  assertSeo(outDir);
 });
