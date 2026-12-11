@@ -7,20 +7,19 @@
   /* Navigation dropdowns */
   var nav = $('.navigation-header');
   if (nav) {
-    $$('a.nav-toggle, li.dropdown > a', nav).forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var li = a.parentElement;
+    $$('li.dropdown > button[data-toggle="dropdown"]', nav).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var li = button.parentElement;
         var open = li.classList.toggle('open');
-        a.setAttribute('aria-expanded', open ? 'true' : 'false');
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
     document.addEventListener('click', function (e) {
       $$('li.dropdown.open', nav).forEach(function (li) {
         if (!li.contains(e.target)) {
           li.classList.remove('open');
-          var a = $('a', li);
-          if (a) a.setAttribute('aria-expanded', 'false');
+          var button = $('button[data-toggle="dropdown"]', li);
+          if (button) button.setAttribute('aria-expanded', 'false');
         }
       });
     });

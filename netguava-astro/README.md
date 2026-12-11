@@ -34,7 +34,8 @@ The following forms submit directly to `/api/public/forms/contact`:
 Each form sends a hidden subject, requests a redirect to `/thanks`, and includes
 the service's blank `company_name` field. Name, email, and message are required;
 the service inquiry forms also require a plan. The designer estimate form accepts
-an optional file-sharing URL instead of an upload.
+an optional file-sharing URL instead of an upload. The URL field matches the
+width of the Notes field and fits within the form on narrow screens.
 
 ### Deployment
 
@@ -46,5 +47,7 @@ serves the generated `/thanks` page and remove any previously deployed
 
 ### Tests
 
-`npm test` checks all six forms and their submission fields. It does not send
-submissions to the forms service.
+`npm test` checks all six forms, their submission fields, homepage link
+destinations, and navigation dropdown behavior. Navigation toggles are buttons,
+not links; anchors are reserved for destinations. Tests do not send submissions
+to the forms service.

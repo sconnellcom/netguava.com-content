@@ -1,5 +1,44 @@
 /* Supplements for behaviour previously provided by WordPress plugins/JS */
 
+.navigation-header > div > ul > li > button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-top: 0 solid #2ECC71;
+  box-sizing: border-box;
+  color: rgba(255,255,255,.74902);
+  cursor: pointer;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  height: 53px;
+  line-height: inherit;
+  padding: 0 25px;
+  transition: 450ms;
+  vertical-align: top;
+}
+
+.navigation-header > div > ul > li > button.nav-toggle {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.navigation-header > div > ul > li > button:hover,
+.navigation-header .dropdown.open > button {
+  color: #06f;
+  background: rgba(255,255,255,.9);
+  border-top: solid 4px #2ECC71;
+}
+
+.navigation-header > div > ul > li > button.nav-toggle:hover,
+.navigation-header .dropdown.open > button.nav-toggle {
+  border-bottom: 4px solid transparent;
+}
+
 .navigation-header .nav-right > .dropdown > .sub-menu {
   left: auto;
   right: 0;
@@ -70,4 +109,9 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+#gform_1 textarea[name="message"],
+#file_url {
+  width: min(100%, 522px);
 }
