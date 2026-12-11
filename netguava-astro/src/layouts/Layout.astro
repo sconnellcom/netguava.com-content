@@ -39,22 +39,23 @@ const organization = {
   sameAs: ['https://www.facebook.com/netguava', 'https://www.linkedin.com/company/netguava'],
 };
 
-function versionStylesheet(href: string) {
+function versionAsset(href: string, kind: string) {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
 
   const url = new URL(href, canonical);
   try {
-    const css = readFileSync(new URL(`.${url.pathname}`, publicDir));
-    url.searchParams.set('ver', createHash('sha256').update(css).digest('hex').slice(0, 12));
+    const contents = readFileSync(new URL(`.${url.pathname}`, publicDir));
+    url.searchParams.set('ver', createHash('sha256').update(contents).digest('hex').slice(0, 12));
   } catch (error) {
     if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
-    console.warn(`Cannot version stylesheet ${href}: not found under public/.`);
+    console.warn(`Cannot version ${kind} ${href}: not found under public/.`);
     return href;
   }
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
-const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(versionStylesheet);
+const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(href => versionAsset(href, 'stylesheet'));
+const scriptHref = versionAsset('/js/site.js', 'script');
 ---
 <!doctype html>
 <html lang="en-US">
@@ -99,6 +100,6 @@ const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(v
       </div>
       <Fragment set:html={Footer} />
     </div>
-    <script is:inline src="/js/site.js" defer></script>
+    <script is:inline src={scriptHref} defer></script>
   </body>
 </html>

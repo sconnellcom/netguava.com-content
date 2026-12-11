@@ -27,5 +27,15 @@ test('built stylesheet URLs match the deployed files without changing cascade or
     const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
     assert.equal(url.searchParams.get('ver'), hash, url.pathname);
   }
+  const script = readFileSync(join(outDir, 'js/site.js'));
+  const scriptHash = createHash('sha256').update(script).digest('hex').slice(0, 12);
+  for (const page of ['index.html', 'portfolio/index.html', 'campaign-url-builder/index.html']) {
+    const pageHtml = readFileSync(join(outDir, page), 'utf8');
+    const scriptUrls = [...pageHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)]
+      .map(([, src]) => new URL(src, 'https://netguava.com'));
+    const siteScripts = scriptUrls.filter(url => url.pathname === '/js/site.js');
+    assert.equal(siteScripts.length, 1, page);
+    assert.equal(siteScripts[0].searchParams.get('ver'), scriptHash, page);
+  }
   assertSeo(outDir);
 });

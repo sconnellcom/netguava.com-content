@@ -105,7 +105,7 @@
       it.addEventListener('click', function () {
         var modal = $('.ngm-p-item', it);
         if (modal && getComputedStyle(modal).display === 'none') {
-          modal.style.display = 'block';
+          modal.style.display = 'flex';
           document.documentElement.style.overflowY = 'hidden';
         }
       });

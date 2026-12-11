@@ -43,9 +43,10 @@ width of the Notes field and fits within the form on narrow screens.
 ### Deployment
 
 Run `npm run build` and deploy the **contents** of `dist/` to a static host.
-URLs for local stylesheets in `public/` get an automatic `ver` query parameter
-based on each file's contents. No version bump is needed after CSS edits.
-If a CDN caches these stylesheets, include the query string in its cache key.
+URLs for local stylesheets and the site script in `public/` get an automatic
+`ver` query parameter based on each file's contents. No version bump is needed
+after CSS or JavaScript edits. If a CDN caches these assets, include the query
+string in its cache key.
 
 The canonical site URL is configured in `astro.config.mjs`; keep the sitemap
 URL in `public/robots.txt` in sync if it changes. When adding a standalone
