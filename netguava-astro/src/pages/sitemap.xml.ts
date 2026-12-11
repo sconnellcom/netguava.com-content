@@ -5,7 +5,7 @@ export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error('The site URL is required to generate the sitemap.');
 
   const urls = pages
-    .filter((page) => (page.hasContent || page.slug === 'campaign-url-builder') && !/\bnoindex\b/i.test(page.robots))
+    .filter((page) => (page.hasContent || ['campaign-url-builder', 'pay'].includes(page.slug)) && !/\bnoindex\b/i.test(page.robots))
     .map((page) => {
       const path = page.slug ? `/${page.slug}/` : '/';
       const url = new URL(path, site).href.replace(/&/g, '&amp;');

@@ -42,6 +42,26 @@
     "hasContent": false
   },
   {
+    "slug": "pay",
+    "title": "Make a Payment - Netguava, Inc.",
+    "description": "Pay Netguava by sending a Zelle payment to billing@netguava.com.",
+    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "bodyClass": "wp-singular page-template page-template-tpl-pay page-template-tpl-pay-php page page-id-9999 wp-theme-netguava",
+    "styles": [
+      "/wp-content/cache/min/1/wp-content/themes/netguava/css/bootstrap-optimized.css",
+      "/wp-content/cache/min/1/wp-content/themes/netguava/css/flat-ui-pro-optimized.css",
+      "/wp-content/cache/min/1/wp-content/themes/netguava/style.css",
+      "/wp-content/cache/min/1/wp-content/themes/netguava/css/nav-icons.css",
+      "/wp-content/cache/min/1/wp-content/themes/netguava/css/nav.css"
+    ],
+    "inlineStyles": [
+      "\n\t.payment-page {\n\t\tpadding: 72px 20px 96px;\n\t}\n\n\t.payment-page__inner {\n\t\tmax-width: 720px;\n\t\tmargin: 0 auto;\n\t}\n\n\t.payment-page h1 {\n\t\tmargin: 0 0 12px;\n\t}\n\n\t.payment-page__intro {\n\t\tfont-size: 20px;\n\t\tmargin: 0 0 32px;\n\t}\n\n\t.payment-card {\n\t\tpadding: 32px;\n\t\tborder: 1px solid #d8dde3;\n\t\tborder-radius: 8px;\n\t\tbackground: #fff;\n\t\tbox-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n\t\ttext-align: center;\n\t}\n\n\t.payment-card__label {\n\t\tmargin: 0 0 8px;\n\t\tfont-size: 14px;\n\t\tfont-weight: 700;\n\t\ttext-transform: uppercase;\n\t\tletter-spacing: 0.08em;\n\t}\n\n\t.payment-card__email {\n\t\tmargin: 0 0 20px;\n\t\tfont-size: 30px;\n\t\tfont-weight: 700;\n\t\toverflow-wrap: anywhere;\n\t}\n\n\t.payment-card__copy {\n\t\tmin-width: 140px;\n\t}\n\n\t.payment-card__status {\n\t\tdisplay: block;\n\t\tmin-height: 24px;\n\t\tmargin-top: 12px;\n\t\tfont-size: 14px;\n\t}\n\n\t.payment-instructions {\n\t\tmargin: 32px 0 0;\n\t\tpadding-left: 24px;\n\t\tfont-size: 18px;\n\t}\n\n\t.payment-instructions li {\n\t\tmargin-bottom: 10px;\n\t}\n\n\t@media (max-width: 480px) {\n\t\t.payment-page {\n\t\t\tpadding: 48px 16px 64px;\n\t\t}\n\n\t\t.payment-card {\n\t\t\tpadding: 24px 16px;\n\t\t}\n\n\t\t.payment-card__email {\n\t\t\tfont-size: 22px;\n\t\t}\n\t}\n"
+    ],
+    "articleClass": "post-9999 page type-page status-publish hentry",
+    "articleId": "post-9999",
+    "hasContent": false
+  },
+  {
     "slug": "privacy-policy",
     "title": "Privacy Policy - Netguava, Inc.",
     "description": "Learn how Netguava collects, uses, and protects information shared through its website.",

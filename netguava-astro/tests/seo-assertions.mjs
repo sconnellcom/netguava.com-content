@@ -43,5 +43,7 @@ export function assertSeo(outDir) {
     assert.match(read(path), /<meta name="robots" content="noindex">/);
   }
   assert.match(read('campaign-url-builder/index.html'), /<h1>Campaign URL Builder<\/h1>/);
+  assert.match(read('pay/index.html'), /<h1 id="payment-title">Make a payment<\/h1>/);
+  assert.match(read('pay/index.html'), /billing@netguava\.com/);
   assert.match(read('online-marketing/index.html'), /href="\/campaign-url-builder\/"/);
 }

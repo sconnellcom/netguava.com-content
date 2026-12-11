@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import pages from '../data/pages.json';
+
+const page = pages.find((p) => p.slug === 'pay')!;
+---
+<Layout {...page}>
+  <section class="payment-page" aria-labelledby="payment-title">
+    <div class="payment-page__inner">
+      <h1 id="payment-title">Make a payment</h1>
+      <p class="payment-page__intro">Send payment to Netguava via Zelle.</p>
+
+      <div class="payment-card">
+        <p class="payment-card__label">Zelle recipient</p>
+        <p class="payment-card__email">
+          <span id="zelle-email">billing@netguava.com</span>
+        </p>
+        <button id="copy-zelle-email" class="payment-card__copy" type="button" aria-describedby="copy-status">
+          Copy email
+        </button>
+        <span id="copy-status" class="payment-card__status" role="status" aria-live="polite"></span>
+      </div>
+
+      <ol class="payment-instructions">
+        <li>Open your bank's Zelle feature or the Zelle app.</li>
+        <li>Enter <strong>billing@netguava.com</strong> as the recipient.</li>
+        <li>Enter the payment amount and add a description if requested.</li>
+        <li>Review and send the payment.</li>
+      </ol>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var button = document.getElementById('copy-zelle-email');
+      var email = document.getElementById('zelle-email');
+      var status = document.getElementById('copy-status');
+
+      if (!button || !email || !status) return;
+
+      button.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(email.textContent);
+          status.textContent = 'Copied';
+          button.textContent = 'Copied';
+          window.setTimeout(function () {
+            button.textContent = 'Copy email';
+            status.textContent = '';
+          }, 2000);
+        } catch (error) {
+          status.textContent = 'Select and copy the email address above';
+        }
+      });
+    })();
+  </script>
+</Layout>
