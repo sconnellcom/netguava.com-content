@@ -1,4 +1,7 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { publicDir } from 'astro:config/server';
 import Header from '../components/Header.html?raw';
 import Footer from '../components/Footer.html?raw';
 
@@ -27,6 +30,23 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+function versionStylesheet(href: string) {
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+
+  const url = new URL(href, canonical);
+  try {
+    const css = readFileSync(new URL(`.${url.pathname}`, publicDir));
+    url.searchParams.set('ver', createHash('sha256').update(css).digest('hex').slice(0, 12));
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+    console.warn(`Cannot version stylesheet ${href}: not found under public/.`);
+    return href;
+  }
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+const stylesheetHrefs = ['/css/wp-inline.css', ...styles, '/css/site.css'].map(versionStylesheet);
 ---
 <!doctype html>
 <html lang="en-US">
@@ -47,9 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-    <link rel="stylesheet" href="/css/wp-inline.css" />
-    {styles.map((href) => <link rel="stylesheet" href={href} />)}
-    <link rel="stylesheet" href="/css/site.css" />
+    {stylesheetHrefs.map((href) => <link rel="stylesheet" href={href} />)}
     {inlineStyles.map((css) => <style is:inline set:html={css} />)}
   </head>
   <body class={bodyClass}>

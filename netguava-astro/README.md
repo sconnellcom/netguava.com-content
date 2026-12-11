@@ -40,6 +40,10 @@ width of the Notes field and fits within the form on narrow screens.
 ### Deployment
 
 Run `npm run build` and deploy the **contents** of `dist/` to a static host.
+URLs for local stylesheets in `public/` get an automatic `ver` query parameter
+based on each file's contents. No version bump is needed after CSS edits.
+If a CDN caches these stylesheets, include the query string in its cache key.
+
 Route `/api/public/forms/contact` on that host to the Netguava forms service;
 Astro's dev and preview servers do not provide this endpoint. Ensure the host
 serves the generated `/thanks` page and remove any previously deployed
@@ -48,6 +52,6 @@ serves the generated `/thanks` page and remove any previously deployed
 ### Tests
 
 `npm test` checks all six forms, their submission fields, homepage link
-destinations, and navigation dropdown behavior. Navigation toggles are buttons,
-not links; anchors are reserved for destinations. Tests do not send submissions
-to the forms service.
+destinations, navigation dropdown behavior, and stylesheet URLs in a built
+page. Navigation toggles are buttons, not links; anchors are reserved for
+destinations. Tests do not send submissions to the forms service.
