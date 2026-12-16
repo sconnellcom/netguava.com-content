@@ -74,6 +74,195 @@
 .fl-accordion-content { display: none; }
 .fl-accordion-item-active > .fl-accordion-content { display: block; }
 
+/* "There Has to Be a Better Way" homepage section */
+.better-way-row {
+  width: 100%;
+  max-width: 1200px;
+  margin-right: auto;
+  margin-left: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+}
+
+.better-way-row > .fl-col {
+  width: 100%;
+  max-width: none;
+  float: none;
+}
+
+.better-way-copy {
+  padding: 24px;
+}
+
+.better-way-copy > .fl-module-heading {
+  margin-top: 0;
+}
+
+.better-way-panel {
+  width: 100%;
+  max-width: 640px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(18, 53, 78, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(18, 53, 78, 0.12);
+  color: #191c20;
+}
+
+.better-way-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #dce3ee;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+}
+
+.better-way-panel__header span:first-child {
+  color: #006099;
+  font-weight: 700;
+}
+
+.better-way-panel__header span:last-child {
+  color: #717881;
+  text-align: right;
+}
+
+.better-way-options {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.better-way-option {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #191c20;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.better-way-option + .better-way-option {
+  border-top: 1px solid #dce3ee;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.better-way-option:hover,
+.better-way-option:focus-visible {
+  background: #f2f3f9;
+  transform: translateX(3px);
+}
+
+.better-way-option__number {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 8px;
+  background: #bddefd;
+  color: #12354e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.better-way-option__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.better-way-option__content strong {
+  color: #191c20 !important;
+  font-family: Raleway, sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.better-way-option__content > span {
+  color: #404750;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.better-way-option__badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c0c7d1;
+  border-radius: 999px;
+  background: #fff;
+  color: #006099;
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.better-way-panel__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid #dce3ee;
+  color: #404750;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+@media (max-width: 991px) {
+  .better-way-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .better-way-panel__header {
+    align-items: flex-start;
+  }
+
+  .better-way-panel__header span:last-child {
+    max-width: 150px;
+  }
+
+  .better-way-option {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 104px;
+    padding: 10px 8px;
+  }
+
+  .better-way-option__badge {
+    display: none;
+  }
+
+  .better-way-option__number {
+    width: 40px;
+    height: 40px;
+  }
+
+  .better-way-option__content strong {
+    font-size: 15px;
+  }
+
+  .better-way-option__content > span {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
+
 /* Marketing detail icons should not inherit the callout's 50/50 column split. */
 @media (min-width: 769px) {
   .the-details-row .fl-callout-photo-left .fl-callout-photo {
