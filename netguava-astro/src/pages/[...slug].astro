@@ -1,6 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import pages from '../data/pages.json';
+import testimonials from '../data/testimonials.json';
+
+type Testimonial = {
+  author: string;
+  avatar?: string;
+  organization?: string;
+  text: string;
+  url?: string;
+};
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]!);
+}
+
+function paragraphs(text: string) {
+  return text.split(/\n{2,}/).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
+}
+
+function renderTestimonial(review: Testimonial, id: string) {
+  const { text } = review;
+  const readMoreLimit = 320;
+  let content = paragraphs(text);
+
+  if (text.length >= readMoreLimit + 100) {
+    let splitAt = text.lastIndexOf(' ', readMoreLimit);
+    if (splitAt < readMoreLimit * 0.75) splitAt = readMoreLimit;
+    const preview = text.slice(0, splitAt).trimEnd().replace(/\s+/g, ' ');
+    content = `<div class="testimonial-card__preview" hidden><p>${escapeHtml(preview)}…</p></div><div class="testimonial-card__full" id="${id}">${paragraphs(text)}</div><button class="testimonial-card__toggle" type="button" aria-expanded="true" aria-controls="${id}" hidden>Read less</button>`;
+  }
+
+  const avatar = review.avatar
+    ? `<img src="${escapeHtml(review.avatar)}" alt="" width="44" height="44" loading="lazy" decoding="async">`
+    : '';
+  const organization = review.organization
+    ? review.url
+      ? `<a href="${escapeHtml(review.url)}">${escapeHtml(review.organization)}</a>`
+      : `<span>${escapeHtml(review.organization)}</span>`
+    : '';
+
+  return `<article class="testimonial-card"><div class="testimonial-card__author">${avatar}<div><strong>${escapeHtml(review.author)}</strong>${organization}</div></div>${content}</article>`;
+}
+
+function renderReviewList(reviews: Testimonial[], className: string) {
+  const cards = reviews.map((review, index) => renderTestimonial(review, `${className}-review-${index}`)).join('');
+  const isHome = className === 'home-testimonials';
+  const moreCard = isHome
+    ? '<article class="testimonial-card testimonial-slideshow__more"><p>We have lots of happy customers. See what else they have to say!</p><a href="/portfolio/#testimonials">Read more client reviews</a></article>'
+    : '';
+  const dots = reviews.map(review => `<button type="button" aria-label="Show review by ${escapeHtml(review.author)}"></button>`).join('');
+  const controls = isHome
+    ? `<div class="testimonial-slideshow__controls" role="group" aria-label="Choose a customer review" hidden>${dots}<button type="button" aria-label="Show more customer reviews"></button></div>`
+    : '';
+  const id = className === 'portfolio-testimonials' ? ' id="testimonials"' : '';
+  return `<section${id} class="testimonial-list ${className}" aria-label="Customer reviews">${cards}${moreCard}${controls}</section>`;
+}
 
 export function getStaticPaths() {
   const fragments = import.meta.glob('../content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -16,7 +77,13 @@ export function getStaticPaths() {
 }
 
 const { page, html } = Astro.props;
+const renderedHtml = html
+  .replace('<!--PORTFOLIO_TESTIMONIALS-->', renderReviewList(testimonials, 'portfolio-testimonials'))
+  .replace(
+    '<!--HOME_TESTIMONIALS-->',
+    `<section class="home-testimonials-section" aria-labelledby="home-testimonials-title"><div class="home-testimonials-section__inner"><h2 id="home-testimonials-title">What Our Clients Say</h2><p>We build lasting partnerships through thoughtful work and dependable support.</p>${renderReviewList(testimonials.slice(0, 8), 'home-testimonials')}</div></section>`,
+  );
 ---
 <Layout {...page}>
-  <Fragment set:html={html} />
+  <Fragment set:html={renderedHtml} />
 </Layout>

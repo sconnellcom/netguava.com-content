@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const capabilities = [
+  {
+    title: 'Global CDN & Edge Caching',
+    iconPath: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z',
+    description: 'Serve static and dynamic assets from edge locations worldwide, keeping response times fast under heavy traffic while shielding your origin servers.',
+  },
+  {
+    title: 'Managed WAF & DDoS Protection',
+    iconPath: 'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3ZM8 12l3 3 5-6',
+    description: 'Web Application Firewall rules, automated SSL/TLS management, and perimeter filtering stop malicious traffic before it reaches your application.',
+  },
+  {
+    title: 'Multi-Zone AWS Redundancy',
+    iconPath: 'M4 3h16v6H4V3Zm0 12h16v6H4v-6ZM7 6h.01M7 18h.01M12 9v6M9 12h6',
+    description: 'Load-balanced compute and replicated databases span multiple AWS availability zones, eliminating single points of failure across your stack.',
+  },
+  {
+    title: 'Automated Backups & Staged Updates',
+    iconPath: 'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+    description: 'Encrypted point-in-time snapshots, isolated staging environments, and tested core updates keep production stable without manual intervention.',
+  },
+];
+
+const layers = [
+  { title: 'Edge & Perimeter', description: 'Global CDN, WAF rules, and DDoS mitigation', label: 'CloudFront + WAF' },
+  { title: 'Auto-Scaling Compute', description: 'Load-balanced instances across availability zones', label: 'Multi-AZ' },
+  { title: 'Replicated Data & Storage', description: 'Automated failover and encrypted daily snapshots', label: 'Zero Data Loss' },
+  { title: 'Netguava Operations', description: '24/7 health checks, patching, and incident response', label: 'Managed SLA' },
+];
+---
+<Layout
+  title="Enterprise Managed Hosting on AWS - Netguava"
+  description="High-availability managed hosting on AWS with global CDN, WAF protection, multi-zone redundancy, backups, and monitoring by Netguava engineers."
+  styles={[
+    '/wp-content/cache/min/1/wp-content/themes/netguava/css/bootstrap-optimized.css',
+    '/wp-content/cache/min/1/wp-content/themes/netguava/css/flat-ui-pro-optimized.css',
+    '/wp-content/cache/min/1/wp-content/themes/netguava/style.css',
+    '/wp-content/cache/min/1/wp-content/themes/netguava/css/nav-icons.css',
+    '/wp-content/cache/min/1/wp-content/themes/netguava/css/nav.css',
+  ]}
+>
+  <div class="enterprise-hosting">
+    <section class="hosting-hero" aria-labelledby="hosting-title">
+      <div class="hosting-container">
+        <div class="hosting-hero__copy">
+          <span class="hosting-eyebrow">AWS Infrastructure &middot; Managed by Netguava</span>
+          <h1 id="hosting-title">Enterprise Managed Hosting Built for 99.99% Uptime</h1>
+          <p class="hosting-lead">High-availability infrastructure on AWS with global CDN, WAF protection, and multi-zone redundancy. Monitored and managed end-to-end by Netguava engineers.</p>
+          <div class="hosting-actions">
+            <a class="hosting-button" href="/schedule-meeting/">Schedule an Architecture Review <span aria-hidden="true">&rarr;</span></a>
+            <a class="hosting-button hosting-button--secondary" href="#stack">Explore the AWS Stack</a>
+          </div>
+        </div>
+        <dl class="hosting-metrics">
+          <div>
+            <dt>99.99%</dt>
+            <dd>High-availability uptime architecture</dd>
+          </div>
+          <div>
+            <dt>Multi-AZ Redundancy</dt>
+            <dd>Automated failover across isolated AWS zones</dd>
+          </div>
+          <div>
+            <dt>24/7 Monitoring</dt>
+            <dd>Proactive alerts and direct engineer response</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="hosting-section" aria-labelledby="capabilities-title">
+      <div class="hosting-container">
+        <div class="hosting-section__intro">
+          <h2 id="capabilities-title">Built for Organizations Where Downtime Costs Real Revenue</h2>
+          <p>Every layer is engineered for resilience, speed, and security so your team never has to troubleshoot servers during a traffic surge.</p>
+        </div>
+        <div class="hosting-capabilities">
+          {capabilities.map(capability => (
+            <article class="hosting-card">
+              <span class="hosting-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d={capability.iconPath} />
+                </svg>
+              </span>
+              <div>
+                <h3>{capability.title}</h3>
+                <p>{capability.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="hosting-section hosting-stack" aria-labelledby="stack-title">
+      <div class="hosting-container hosting-stack__grid">
+        <div>
+          <span class="hosting-eyebrow">Managed Cloud Stack</span>
+          <h2 id="stack-title">Built on AWS. Managed by Netguava.</h2>
+          <p>You get the global reach and resilience of Amazon Web Services without needing an internal DevOps team to configure VPCs, cache invalidation, or failover policies.</p>
+          <p>We architect the environment around your traffic profile, monitor health around the clock, and step in immediately when something needs attention.</p>
+        </div>
+        <div class="hosting-layers">
+          <div class="hosting-layers__header">
+            <h3>Production Infrastructure Layers</h3>
+            <span class="hosting-badge">AWS + Netguava</span>
+          </div>
+          <ul>
+            {layers.map(layer => (
+              <li>
+                <div>
+                  <h4>{layer.title}</h4>
+                  <p>{layer.description}</p>
+                </div>
+                <span class="hosting-badge">{layer.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="hosting-section" aria-labelledby="migration-title">
+      <div class="hosting-container">
+        <div class="hosting-migration">
+          <div>
+            <h2 id="migration-title">Ready to Move Off Fragile Hosting?</h2>
+            <p>We plan and execute zero-downtime migrations from legacy hosts, agencies, or self-managed servers, with full DNS, SSL, and performance verification.</p>
+          </div>
+          <a class="hosting-button" href="/contact/">Request a Migration Plan <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>
+
+<style>
+  .enterprise-hosting {
+    background: #f7f9ff;
+    color: #191c20;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .enterprise-hosting * { box-sizing: border-box; }
+  .hosting-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .enterprise-hosting h1,
+  .enterprise-hosting h2,
+  .enterprise-hosting h3,
+  .enterprise-hosting h4 { margin: 0 0 16px; font-family: Raleway, sans-serif; font-weight: 700; line-height: 1.2; color: inherit; }
+  .enterprise-hosting h1 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.75px; }
+  .enterprise-hosting h2 { font-size: clamp(28px, 3vw, 36px); letter-spacing: -0.5px; }
+  .enterprise-hosting h3 { font-size: 20px; }
+  .enterprise-hosting h4 { font-size: 16px; }
+  .enterprise-hosting p { margin: 0 0 20px; font-size: 16px; line-height: 1.6; }
+  .hosting-section { padding: 72px 0; }
+  .hosting-hero {
+    padding: 80px 0 48px;
+    color: #eff1f6;
+    background-color: #2c3e50;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 120px 120px;
+  }
+  .hosting-hero__copy { max-width: 800px; }
+  .hosting-eyebrow { display: inline-block; margin-bottom: 20px; padding: 5px 14px; border-radius: 999px; background: #294a64; color: #cce5ff; font-size: 12px; font-weight: 700; }
+  .enterprise-hosting .hosting-lead { max-width: 700px; font-size: 18px; color: #dce3ee; }
+  .hosting-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 28px 0 40px; }
+  .enterprise-hosting .hosting-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #f2c258;
+    color: #191c20;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+  }
+  .enterprise-hosting .hosting-button--secondary { border-color: #8a919b; background: #1d2024; color: #eff1f6; }
+  .enterprise-hosting .hosting-button:hover { background: #fff; color: #006099; border-color: #006099; }
+  .enterprise-hosting a:focus-visible { outline: 3px solid #006099; outline-offset: 4px; }
+  .hosting-hero a:focus-visible { outline-color: #f2c258; }
+  .hosting-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding-top: 28px; border-top: 1px solid #717881; }
+  .hosting-metrics dt { font-family: Raleway, sans-serif; font-size: 24px; font-weight: 700; }
+  .hosting-metrics div:first-child dt { color: #f2c258; }
+  .hosting-metrics dd { margin: 6px 0 0; color: #dce3ee; font-size: 13px; }
+  .hosting-section__intro { max-width: 720px; margin-bottom: 32px; }
+  .hosting-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .hosting-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 20px; padding: 32px; background: #fff; border: 1px solid #c0c7d1; border-radius: 12px; }
+  .hosting-card__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #bddefd; color: #12354e; }
+  .hosting-card h3 { color: #006099; }
+  .hosting-card p { margin: 0; color: #404750; }
+  .hosting-stack { background: #2679b8; color: #fff; scroll-margin-top: 80px; }
+  .hosting-stack__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+  .hosting-layers { padding: 24px; background: #fff; color: #191c20; border: 1px solid #c0c7d1; border-radius: 16px; }
+  .hosting-layers__header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid #c0c7d1; }
+  .hosting-layers__header h3 { margin: 0; font-size: 16px; }
+  .hosting-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #bddefd; color: #12354e; font-size: 12px; white-space: nowrap; }
+  .hosting-layers ul { display: grid; gap: 12px; list-style: none; padding: 20px 0 0; margin: 0; }
+  .hosting-layers li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px; border: 1px solid #c0c7d1; border-radius: 12px; background: #f2f3f9; }
+  .hosting-layers li > div { flex: 1 1 220px; }
+  .hosting-layers h4 { margin-bottom: 4px; }
+  .hosting-layers p { margin: 0; font-size: 13px; color: #404750; }
+  .hosting-migration { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px; border: 1px solid #c0c7d1; border-radius: 16px; background: #f2f3f9; }
+  .hosting-migration > div { max-width: 680px; }
+  .hosting-migration h2 { font-size: 24px; }
+  .hosting-migration p { margin: 0; color: #404750; }
+  .hosting-migration .hosting-button { flex-shrink: 0; }
+  @media (max-width: 991px) {
+    .hosting-stack__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .hosting-migration { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 600px) {
+    .hosting-section { padding: 48px 0; }
+    .hosting-hero { padding: 56px 0 32px; }
+    .hosting-metrics, .hosting-capabilities { grid-template-columns: minmax(0, 1fr); }
+    .hosting-card, .hosting-migration { padding: 24px; }
+    .hosting-card { gap: 12px; }
+    .hosting-layers { padding: 20px; }
+    .hosting-actions { flex-direction: column; align-items: stretch; }
+    .hosting-migration .hosting-button { width: 100%; }
+  }
+</style>

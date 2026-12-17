@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 
@@ -9,6 +9,9 @@ const header = read('../src/components/Header.html');
 test('homepage anchors have crawlable destinations and internal routes exist', () => {
   const pages = JSON.parse(read('../src/data/pages.json'));
   const routes = new Set(pages.filter(page => page.hasContent).map(page => `/${page.slug}${page.slug ? '/' : ''}`));
+  for (const file of readdirSync(new URL('../src/pages/', import.meta.url))) {
+    if (file.endsWith('.astro') && !file.includes('[')) routes.add(`/${file.slice(0, -6)}/`);
+  }
   for (const html of [header, read('../src/content/home.html'), read('../src/components/Footer.html')]) {
     for (const [anchor] of html.matchAll(/<a\b[^>]*>/gi)) {
       const href = anchor.match(/\bhref="([^"]+)"/)?.[1];
@@ -17,6 +20,12 @@ test('homepage anchors have crawlable destinations and internal routes exist', (
       if (href.startsWith('/')) assert.ok(routes.has(href), `Missing route: ${href}`);
     }
   }
+});
+
+test('enterprise hosting is linked from the homepage card and both navigation menus', () => {
+  const destination = /href="\/enterprise-managed-hosting\/"/g;
+  assert.equal([...header.matchAll(destination)].length, 2);
+  assert.equal([...read('../src/content/home.html').matchAll(destination)].length, 2);
 });
 
 test('both navigation controls are native buttons with an initial collapsed state', () => {

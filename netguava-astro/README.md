@@ -17,6 +17,7 @@ Static Astro rebuild of [netguava.com](https://netguava.com), imported from the 
 - `src/pages/[...slug].astro` – renders every imported page from `src/data/pages.json` (title, meta, styles) and `src/content/*.html` (page body).
 - `src/pages/campaign-url-builder.astro` – hand-ported UTM builder tool (vanilla JS).
 - `src/pages/schedule-meeting.astro` – Google Calendar appointment booking page.
+- `src/pages/enterprise-managed-hosting.astro` – AWS managed hosting landing page at `/enterprise-managed-hosting/`, with architecture-review booking and migration inquiry links.
 - `src/pages/sitemap.xml.ts` – generates the sitemap from indexable imported pages and the campaign URL builder.
 - `src/layouts/Layout.astro` – document shell; `src/components/Header.html` / `Footer.html` hold the site chrome.
 - `public/wp-content/**` – CSS, fonts and images mirrored from the live site at their original paths.

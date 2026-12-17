@@ -15,10 +15,18 @@ test('built pages expose working destinations, headings, metadata and assets', a
   t.after(() => rmSync(outDir, { recursive: true, force: true }));
   await build({ root: fileURLToPath(root), outDir, logLevel: 'error' });
   const read = path => readFileSync(join(outDir, path), 'utf8');
-  for (const path of ['contact', 'portfolio', 'privacy-policy', 'website-builds-for-designers', 'wordpress-support', 'wordpress-support/plan-comparison', 'schedule-meeting']) {
+  for (const path of ['contact', 'portfolio', 'privacy-policy', 'website-builds-for-designers', 'wordpress-support', 'wordpress-support/plan-comparison', 'schedule-meeting', 'enterprise-managed-hosting']) {
     assert.equal((read(`${path}/index.html`).match(/<h1(?:\s|>)/gi) || []).length, 1, path);
   }
   const home = read('index.html');
+  const hosting = read('enterprise-managed-hosting/index.html');
+  assert.match(hosting, /<title>Enterprise Managed Hosting on AWS - Netguava<\/title>/);
+  assert.match(hosting, /href="https:\/\/netguava\.com\/enterprise-managed-hosting\/"/);
+  assert.match(hosting, /href="\/schedule-meeting\/"/);
+  assert.match(hosting, /href="\/contact\/"/);
+  assert.match(hosting, /href="#stack"/);
+  assert.match(hosting, /id="stack"/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/netguava\.com\/enterprise-managed-hosting\/<\/loc>/);
   assert.match(home, /<h1[^>]*>[^<]*Websites and Web Apps/);
   const organization = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   assert.equal(organization['@type'], 'Organization');
@@ -37,8 +45,39 @@ test('built pages expose working destinations, headings, metadata and assets', a
   assert.ok(booking.includes('https://calendar.app.google/XRncTKPqaDdpjFrP7'));
   assert.match(read('psd-to-wordpress/index.html'), /http-equiv="refresh" content="0;url=\/website-builds-for-designers\/"/);
   const support = read('wordpress-support/index.html');
+  assert.match(support, /id="support-enterprise-title"/);
+  assert.match(support, /We host WordPress for enterprise, too!/);
+  assert.match(support, /class="support-enterprise-callout__link" href="\/enterprise-managed-hosting\/"/);
   assert.equal((support.match(/href="\/wordpress-support\/plan-comparison\/"/g) || []).length, 2);
   const portfolio = read('portfolio/index.html');
+  const reviewAvatars = [...portfolio.matchAll(/<img[^>]+src="(\/images\/reviews\/[^"]+)"/g)];
+  assert.equal(reviewAvatars.length, 6);
+  assert.equal((portfolio.match(/class="testimonial-card"/g) || []).length, 19);
+  assert.match(portfolio, /id="testimonials" class="testimonial-list portfolio-testimonials"/);
+  assert.match(portfolio, /class="testimonial-card__author"[\s\S]*?Josh Galde[\s\S]*?class="testimonial-card__preview" hidden/);
+  const josh = JSON.parse(readSource('src/data/testimonials.json')).find(review => review.author === 'Josh Galde');
+  const cards = [...portfolio.matchAll(/<article class="testimonial-card">([\s\S]*?)<\/article>/g)].map(([, card]) => card);
+  assert.match(cards[4], /Malcombe Pollett/);
+  assert.doesNotMatch(cards[4], /testimonial-card__toggle/);
+  assert.match(cards[5], /Maria Antonia Barragan/);
+  assert.match(cards[5], /testimonial-card__toggle/);
+  const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+  const fullReview = josh.text.split(/\n{2,}/).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
+  assert.ok(portfolio.includes(`<div class="testimonial-card__full" id="portfolio-testimonials-review-2">${fullReview}</div>`));
+  assert.match(portfolio, /aria-controls="portfolio-testimonials-review-2" hidden>Read less<\/button>/);
+  for (const [, src] of reviewAvatars) {
+    assert.ok(statSync(join(outDir, src)).size, `Missing review avatar: ${src}`);
+  }
+  const homeCards = [...home.matchAll(/<article class="testimonial-card">([\s\S]*?)<\/article>/g)].map(([, card]) => card);
+  const reviews = JSON.parse(readSource('src/data/testimonials.json'));
+  assert.equal(homeCards.length, 8);
+  homeCards.forEach((card, index) => assert.ok(card.includes(escapeHtml(reviews[index].author))));
+  assert.match(home, /class="testimonial-card testimonial-slideshow__more"[^>]*>[\s\S]*?href="\/portfolio\/#testimonials">Read more client reviews<\/a>/);
+  const dots = home.match(/<div class="testimonial-slideshow__controls"[^>]*>([\s\S]*?)<\/div>/)[1];
+  assert.equal((dots.match(/<button /g) || []).length, 9);
+  assert.match(dots, /aria-label="Show more customer reviews"/);
   assert.doesNotMatch(portfolio, /href="[^"]*(?:solutions\/real-estate-websites|rynocompany\.com)/);
   for (const path of ['wordpress-support', 'wordpress-support/plan-comparison', 'online-marketing']) {
     const html = read(`${path}/index.html`);

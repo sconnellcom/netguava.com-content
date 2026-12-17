@@ -86,6 +86,41 @@
     }, 3000);
   });
 
+  $$('.testimonial-card').forEach(function (card) {
+    var preview = $('.testimonial-card__preview', card);
+    var full = $('.testimonial-card__full', card);
+    var toggle = $('.testimonial-card__toggle', card);
+    if (!preview || !full || !toggle) return;
+    function setExpanded(expanded) {
+      preview.hidden = expanded;
+      full.hidden = !expanded;
+      toggle.textContent = expanded ? 'Read less' : 'Read more';
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () {
+      setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    setExpanded(false);
+    toggle.hidden = false;
+  });
+
+  $$('.home-testimonials').forEach(function (slideshow) {
+    var slides = $$('.testimonial-card', slideshow);
+    var controls = $('.testimonial-slideshow__controls', slideshow);
+    if (slides.length < 2 || !controls) return;
+    var dots = $$('button', controls);
+    if (dots.length !== slides.length) return;
+    function showSlide(index) {
+      slides.forEach(function (slide, i) { slide.hidden = i !== index; });
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+    }
+    dots.forEach(function (dot, index) {
+      dot.addEventListener('click', function () { showSlide(index); });
+    });
+    showSlide(0);
+    controls.hidden = false;
+  });
+
   /* Portfolio filters + detail modals */
   $$('.fl-module-isotope').forEach(function (mod) {
     var filters = $$('.filters li', mod);
