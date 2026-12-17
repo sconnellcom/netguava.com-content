@@ -51,7 +51,7 @@ test('built pages expose working destinations, headings, metadata and assets', a
   assert.equal((support.match(/href="\/wordpress-support\/plan-comparison\/"/g) || []).length, 2);
   const portfolio = read('portfolio/index.html');
   const reviewAvatars = [...portfolio.matchAll(/<img[^>]+src="(\/images\/reviews\/[^"]+)"/g)];
-  assert.equal(reviewAvatars.length, 6);
+  assert.equal(reviewAvatars.length, 7);
   assert.equal((portfolio.match(/class="testimonial-card"/g) || []).length, 19);
   assert.match(portfolio, /id="testimonials" class="testimonial-list portfolio-testimonials"/);
   assert.match(portfolio, /class="testimonial-card__author"[\s\S]*?Josh Galde[\s\S]*?class="testimonial-card__preview" hidden/);
@@ -60,6 +60,7 @@ test('built pages expose working destinations, headings, metadata and assets', a
   assert.match(cards[4], /Malcombe Pollett/);
   assert.doesNotMatch(cards[4], /testimonial-card__toggle/);
   assert.match(cards[5], /Maria Antonia Barragan/);
+  assert.match(cards[5], /src="\/images\/reviews\/maria-antonia-barragan\.webp"/);
   assert.match(cards[5], /testimonial-card__toggle/);
   const escapeHtml = text => text.replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -73,11 +74,13 @@ test('built pages expose working destinations, headings, metadata and assets', a
   const homeCards = [...home.matchAll(/<article class="testimonial-card">([\s\S]*?)<\/article>/g)].map(([, card]) => card);
   const reviews = JSON.parse(readSource('src/data/testimonials.json'));
   assert.equal(homeCards.length, 8);
+  assert.match(homeCards[5], /src="\/images\/reviews\/maria-antonia-barragan\.webp"/);
   homeCards.forEach((card, index) => assert.ok(card.includes(escapeHtml(reviews[index].author))));
   assert.match(home, /class="testimonial-card testimonial-slideshow__more"[^>]*>[\s\S]*?href="\/portfolio\/#testimonials">Read more client reviews<\/a>/);
-  const dots = home.match(/<div class="testimonial-slideshow__controls"[^>]*>([\s\S]*?)<\/div>/)[1];
+  const [, dots] = home.match(/<div class="testimonial-slideshow__controls"[^>]* hidden>\s*<div class="testimonial-slideshow__dots">([\s\S]*?)<\/div>/);
   assert.equal((dots.match(/<button /g) || []).length, 9);
   assert.match(dots, /aria-label="Show more customer reviews"/);
+  assert.match(home, /<\/div>\s*<button class="testimonial-slideshow__next" type="button" aria-label="Next customer review">Next<\/button>\s*<\/div>\s*<a class="testimonial-slideshow__reviews-link" href="\/portfolio\/#testimonials">Read more client reviews<\/a>/);
   assert.doesNotMatch(portfolio, /href="[^"]*(?:solutions\/real-estate-websites|rynocompany\.com)/);
   for (const path of ['wordpress-support', 'wordpress-support/plan-comparison', 'online-marketing']) {
     const html = read(`${path}/index.html`);

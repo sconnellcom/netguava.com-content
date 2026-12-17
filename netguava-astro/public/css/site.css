@@ -615,16 +615,21 @@
 
 .testimonial-slideshow__controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  gap: 8px;
 }
 
-.testimonial-slideshow__controls button {
+.testimonial-slideshow__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.testimonial-slideshow__dots button {
   display: grid;
   place-items: center;
-  width: 36px;
+  width: clamp(24px, 6vw, 36px);
   height: 36px;
   padding: 0;
   border: 0;
@@ -632,7 +637,7 @@
   cursor: pointer;
 }
 
-.testimonial-slideshow__controls button::after {
+.testimonial-slideshow__dots button::after {
   content: "";
   width: 10px;
   height: 10px;
@@ -640,8 +645,25 @@
   border-radius: 50%;
 }
 
-.testimonial-slideshow__controls button[aria-current="true"]::after {
+.testimonial-slideshow__dots button[aria-current="true"]::after {
   background: #1e5d87;
+}
+
+.testimonial-slideshow__next {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #1e5d87;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e5d87;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.testimonial-slideshow__next:hover {
+  background: #e8f0f7;
 }
 
 .testimonial-slideshow__controls button:focus-visible {
@@ -653,9 +675,14 @@
   text-align: center;
 }
 
-.testimonial-slideshow__more a {
+.testimonial-slideshow__reviews-link {
   color: #1e5d87;
   font-weight: 700;
+}
+
+.home-testimonials > .testimonial-slideshow__reviews-link {
+  justify-self: center;
+  text-decoration: underline;
 }
 
 .customer-testimonials-intro {

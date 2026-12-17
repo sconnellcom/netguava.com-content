@@ -40,7 +40,7 @@ test('portfolio modals open with flex centering and can be closed and reopened',
   assert.equal(modal.style.display, 'flex');
 });
 
-test('long reviews expand in place and the homepage slideshow shows one review at a time', () => {
+test('long reviews expand in place and homepage dots and Next show one slide at a time', () => {
   const preview = { hidden: true };
   const full = { hidden: false };
   const toggle = {
@@ -65,7 +65,14 @@ test('long reviews expand in place and the homepage slideshow shows one review a
     addEventListener(event, handler) { this[event] = handler; },
     setAttribute(name, value) { this.attributes[name] = value; },
   }));
-  const controls = { hidden: true, querySelectorAll: selector => selector === 'button' ? dots : [] };
+  const next = {
+    addEventListener(event, handler) { this[event] = handler; },
+  };
+  const controls = {
+    hidden: true,
+    querySelector: selector => selector === '.testimonial-slideshow__next' ? next : null,
+    querySelectorAll: selector => selector === '.testimonial-slideshow__dots button' ? dots : [],
+  };
   const slideshow = {
     querySelectorAll: selector => selector === '.testimonial-card' ? slides : [],
     querySelector(selector) {
@@ -107,9 +114,16 @@ test('long reviews expand in place and the homepage slideshow shows one review a
   assert.deepEqual(slides.map(slide => slide.hidden), [true, true, true, true, true, true, true, true, false]);
   assert.equal(dots[0].attributes['aria-current'], 'false');
   assert.equal(dots[8].attributes['aria-current'], 'true');
+  next.click();
+  assert.deepEqual(slides.map(slide => slide.hidden), [false, true, true, true, true, true, true, true, true]);
+  assert.equal(dots[0].attributes['aria-current'], 'true');
+  assert.equal(dots[8].attributes['aria-current'], 'false');
   dots[3].click();
   assert.equal(slides[3].hidden, false);
-  assert.equal(slides[8].hidden, true);
+  next.click();
+  assert.deepEqual(slides.map(slide => slide.hidden), [true, true, true, true, false, true, true, true, true]);
+  assert.equal(dots[3].attributes['aria-current'], 'false');
+  assert.equal(dots[4].attributes['aria-current'], 'true');
 });
 
 test('portfolio filters hide nonmatching projects and restore them with All', () => {

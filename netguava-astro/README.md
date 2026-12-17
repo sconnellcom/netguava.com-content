@@ -123,4 +123,7 @@ script; it does not download or hash remote files to detect server-side edits.
 behavior without contacting the server. It checks all six forms, their submission
 fields, homepage link destinations, navigation dropdown behavior, and stylesheet
 URLs in a built page. Navigation toggles are buttons, not links; anchors are reserved for
-destinations. Tests do not send submissions to the forms service.
+destinations. The homepage review slideshow supports dot navigation and a Next
+button that wraps to the first slide. The link below the controls goes directly
+to the portfolio reviews, even without JavaScript. Tests do not send submissions
+to the forms service.

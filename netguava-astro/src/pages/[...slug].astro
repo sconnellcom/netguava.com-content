@@ -52,12 +52,16 @@ function renderTestimonial(review: Testimonial, id: string) {
 function renderReviewList(reviews: Testimonial[], className: string) {
   const cards = reviews.map((review, index) => renderTestimonial(review, `${className}-review-${index}`)).join('');
   const isHome = className === 'home-testimonials';
+  const reviewsLink = '<a class="testimonial-slideshow__reviews-link" href="/portfolio/#testimonials">Read more client reviews</a>';
   const moreCard = isHome
-    ? '<article class="testimonial-card testimonial-slideshow__more"><p>We have lots of happy customers. See what else they have to say!</p><a href="/portfolio/#testimonials">Read more client reviews</a></article>'
+    ? `<article class="testimonial-card testimonial-slideshow__more"><p>We have lots of happy customers. See what else they have to say!</p>${reviewsLink}</article>`
     : '';
   const dots = reviews.map(review => `<button type="button" aria-label="Show review by ${escapeHtml(review.author)}"></button>`).join('');
   const controls = isHome
-    ? `<div class="testimonial-slideshow__controls" role="group" aria-label="Choose a customer review" hidden>${dots}<button type="button" aria-label="Show more customer reviews"></button></div>`
+    ? `<div class="testimonial-slideshow__controls" role="group" aria-label="Choose a customer review" hidden>
+        <div class="testimonial-slideshow__dots">${dots}<button type="button" aria-label="Show more customer reviews"></button></div>
+        <button class="testimonial-slideshow__next" type="button" aria-label="Next customer review">Next</button>
+      </div>${reviewsLink}`
     : '';
   const id = className === 'portfolio-testimonials' ? ' id="testimonials"' : '';
   return `<section${id} class="testimonial-list ${className}" aria-label="Customer reviews">${cards}${moreCard}${controls}</section>`;

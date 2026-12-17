@@ -108,16 +108,20 @@
     var slides = $$('.testimonial-card', slideshow);
     var controls = $('.testimonial-slideshow__controls', slideshow);
     if (slides.length < 2 || !controls) return;
-    var dots = $$('button', controls);
-    if (dots.length !== slides.length) return;
+    var dots = $$('.testimonial-slideshow__dots button', controls);
+    var next = $('.testimonial-slideshow__next', controls);
+    if (dots.length !== slides.length || !next) return;
+    var currentIndex = 0;
     function showSlide(index) {
+      currentIndex = index;
       slides.forEach(function (slide, i) { slide.hidden = i !== index; });
       dots.forEach(function (dot, i) { dot.setAttribute('aria-current', i === index ? 'true' : 'false'); });
     }
     dots.forEach(function (dot, index) {
       dot.addEventListener('click', function () { showSlide(index); });
     });
-    showSlide(0);
+    next.addEventListener('click', function () { showSlide((currentIndex + 1) % slides.length); });
+    showSlide(currentIndex);
     controls.hidden = false;
   });
 
