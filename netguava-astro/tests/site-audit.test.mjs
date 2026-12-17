@@ -54,6 +54,7 @@ test('built pages expose working destinations, headings, metadata and assets', a
   assert.equal(reviewAvatars.length, 7);
   assert.equal((portfolio.match(/class="testimonial-card"/g) || []).length, 19);
   assert.match(portfolio, /id="testimonials" class="testimonial-list portfolio-testimonials"/);
+  assert.match(portfolio, /Customer Testimonials<\/span>[\s\S]*?<section id="testimonials"[^>]*>[\s\S]*?<\/section>\s*<div[^>]*>[\s\S]*?<div class="grid">/);
   assert.match(portfolio, /class="testimonial-card__author"[\s\S]*?Josh Galde[\s\S]*?class="testimonial-card__preview" hidden/);
   const josh = JSON.parse(readSource('src/data/testimonials.json')).find(review => review.author === 'Josh Galde');
   const cards = [...portfolio.matchAll(/<article class="testimonial-card">([\s\S]*?)<\/article>/g)].map(([, card]) => card);

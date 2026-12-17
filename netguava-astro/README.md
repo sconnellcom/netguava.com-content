@@ -14,7 +14,8 @@ Static Astro rebuild of [netguava.com](https://netguava.com), imported from the 
 
 ## Structure
 
-- `src/pages/[...slug].astro` – renders every imported page from `src/data/pages.json` (title, meta, styles) and `src/content/*.html` (page body).
+- `src/pages/[...slug].astro` – Astro catch-all route that builds the imported WordPress pages from `src/data/pages.json` (title, meta, styles) and `src/content/*.html` (page body).
+- `src/content/portfolio.html` – controls the order of the portfolio sections; the catch-all route fills the testimonials placeholder using `src/data/testimonials.json`.
 - `src/pages/campaign-url-builder.astro` – hand-ported UTM builder tool (vanilla JS).
 - `src/pages/schedule-meeting.astro` – Google Calendar appointment booking page.
 - `src/pages/enterprise-managed-hosting.astro` – AWS managed hosting landing page at `/enterprise-managed-hosting/`, with architecture-review booking and migration inquiry links.
