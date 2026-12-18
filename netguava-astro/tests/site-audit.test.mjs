@@ -40,6 +40,10 @@ test('built pages expose working destinations, headings, metadata and assets', a
   for (const path of ['custom-web-app-development', 'website-builds-for-designers']) {
     assert.equal((read(`${path}/index.html`).match(/href="\/schedule-meeting\/"/g) || []).length, 2, path);
   }
+  const appDevelopment = read('custom-web-app-development/index.html');
+  const pricingLabels = [...appDevelopment.matchAll(/<\/span>(\s*)<span\s+class="fl-pricing-table-duration">/g)];
+  assert.equal(pricingLabels.length, 3);
+  assert.ok(pricingLabels.every(([, spacing]) => spacing.length > 0));
   const booking = read('schedule-meeting/index.html');
   assert.match(booking, /<iframe[^>]+title="Schedule a meeting with Netguava"[^>]+calendar\.google\.com\/calendar\/appointments\/schedules\//);
   assert.ok(booking.includes('https://calendar.app.google/XRncTKPqaDdpjFrP7'));

@@ -206,7 +206,12 @@
 }
 
 /* "There Has to Be a Better Way" homepage section */
-.better-way-row {
+.better-way-section > .fl-row-content-wrap {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.fl-builder-content .better-way-row {
   width: 100%;
   max-width: 1200px;
   margin-right: auto;
@@ -215,6 +220,11 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 32px;
   align-items: center;
+}
+
+.better-way-row::before,
+.better-way-row::after {
+  display: none;
 }
 
 .better-way-row > .fl-col {
@@ -353,9 +363,31 @@
 }
 
 @media (max-width: 991px) {
-  .better-way-row {
+  .better-way-section > .fl-row-content-wrap {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .fl-builder-content .better-way-row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 32px;
+    row-gap: 16px;
+  }
+
+  .better-way-row .fl-col > .better-way-copy {
+    margin: 0;
+    padding: 0;
+  }
+
+  .better-way-panel {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .better-way-row .better-way-copy > .fl-module-heading {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.15;
   }
 }
 
